@@ -51,101 +51,606 @@ textarea{display:block;margin-top:16px;resize:vertical;background:white;font:inh
 .finish small{margin-bottom:10px}
 @media(max-width:850px){.start{display:block}.start section:first-child{padding:0 0 25px;border-right:0;border-bottom:1px solid #eadfe9}.start section:nth-child(2){padding:25px 0 0}.map{grid-template-columns:1fr}.example{grid-template-columns:1fr}.gift{top:17%}.finish textarea{height:155px}}
 @media(max-width:620px){body{font-size:16px}.brand{display:block;margin-bottom:24px}.brand img{width:108px}.brand small{border:0;padding:0;margin-top:16px;font-size:11px}.inner{padding:24px 0 66px}.gift{width:min(29%,110px);right:0;top:5px}h1{font-size:clamp(21px,6.2vw,35px)}header p{max-width:100%;margin-top:14px}.panel{padding:20px 16px;border-radius:20px}.start{margin-bottom:18px}.step{gap:10px}.step small{width:34px;height:34px}main{margin-top:-36px;padding-bottom:30px}.question,.answer,.map article{padding:18px}.finish textarea{height:205px}.finish button{width:100%}}
-.voice small,.question small{margin-bottom:12px}.voice h3{margin-bottom:10px}.question{display:flex;flex-direction:column;justify-content:center}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 30px}.pair article{padding:22px;border-radius:18px;background:#faf5fb}.pair article+article{background:linear-gradient(130deg,#301934,#481d57);color:white}.pair small{margin-bottom:12px}.pair article+article small{color:#ffaddc}@media(max-width:720px){.pair{grid-template-columns:1fr}.pair article{padding:18px}}</style><header><div class="inner"><div class="brand"><img src="data:image/png;base64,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" alt="FitStars"><small>Подарок практикума</small></div><div class="gift" aria-hidden="true"></div>
+.voice small,.question small{margin-bottom:12px}.voice h3{margin-bottom:10px}.question{display:flex;flex-direction:column;justify-content:center}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 30px}.pair article{padding:22px;border-radius:18px;background:#faf5fb}.pair article+article{background:linear-gradient(130deg,#301934,#481d57);color:white}.pair small{margin-bottom:12px}.pair article+article small{color:#ffaddc}@media(max-width:720px){.pair{grid-template-columns:1fr}.pair article{padding:18px}}
+.start{margin-bottom:22px}.panel+.panel{margin-top:22px}
+nav{grid-template-columns:1fr 1fr}nav a{padding:10px;gap:7px}
+.jump{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px}
+.jump a{color:white;min-height:34px;padding:0;border:none;background:none;border-bottom:1px solid #ffffff60;border-radius:0}
+.jump a:hover{border-color:white}.jump a:after{display:none}
+section,div[id]{scroll-margin-top:18px}
+.note{background:#fbf2fa;border-radius:15px;padding:16px;margin-top:16px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btns button{margin:0!important}.alt{background:#fff;color:#981360;border:1px solid #e2c1dc;box-shadow:none}
+.route{margin-top:20px}.route article{display:grid;grid-template-columns:42px 1fr;gap:14px;border-top:1px solid #ecdfec;padding:24px 0}
+.route article:last-child{padding-bottom:0}.route small{background:#f9e6f4;border-radius:12px;display:grid;place-items:center;height:40px}
+.route article:nth-child(even) small{background:#efe6ff}
+.route h3{margin-top:4px}summary{font-size:1em}details{border-top:1px solid #ebdfec;padding-top:15px}
+details p+button,details textarea+button{margin-top:14px}
+textarea{height:190px}#prompt{height:340px}
+.hint{color:#981360;font-weight:800}
+[role=status]:empty{display:none}
+#pieces button{padding:8px 12px;min-height:42px}#pieces button.done{background:#ede2f7;color:#551364}
+#pieces textarea{height:120px}.finish a{width:fit-content;margin-top:20px;color:#79124f}
+.finish .map{grid-template-columns:1fr 1fr;color:#211829}.finish .map article{background:#fff4fb}
+li+li{margin-top:8px}ol{padding-left:23px}
+@media(max-width:620px){.route article{grid-template-columns:32px 1fr;gap:10px}.route small{height:32px}.route h3{margin-top:2px}.btns button,.finish a{width:100%}.finish .map{grid-template-columns:1fr}.jump{gap:6px 15px}.jump a{font-weight:700}.gift{top:7px}}
+@media(max-width:430px){nav{grid-template-columns:1fr}.gift{width:26%}}
+</style><header><div class="inner"><div class="brand"><img src="data:image/png;base64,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" alt="FitStars"><small>Подарок практикума</small></div><div class="gift" aria-hidden="true"></div>
 <h1>Персональная карта<br><span>заработка с ИИ</span></h1>
-<p>Расскажите голосом о своей работе. Узнайте, какую рутину можно передать ИИ и что нового начать делать, чтобы зарабатывать больше.</p></div></header>
-<main><div class="panel start">
-<section><div class="step"><small>01</small><h2>Скопируйте промпт</h2></div>
-<p>В промпте уже есть инструкция для ИИ. Сначала отправьте её в чат. Затем надиктуйте один рассказ о себе по трём подсказкам.</p><button id="copy"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="7" y="7" width="12" height="12" rx="2"/><path d="M4 14H3Q1 14 1 12V3Q1 1 3 1H12Q14 1 14 3V4"/></svg>Скопировать промпт</button><p id="status" role="status"></p>
-<details id="box"><summary>Прочитать промпт целиком</summary><textarea readonly aria-label="Универсальный промпт" id="prompt">Помоги мне составить персональную карту заработка с ИИ. Я хочу одним сообщением надиктовать рассказ о своей работе и о том, что хочу изменить. Обращайся ко мне на «вы», пиши просто и по-русски.
+<p>Пройдите интервью из 5 этапов в одном чате. Выберите способ заработка, посмотрите, какую работу можно поручить ИИ, и сохраните личный план действий.</p><div class="jump"><a href="#start">Начать</a><a href="#steps">5 этапов</a><a href="#export">Сохранить карту</a><a href="#course">Курс</a></div></div></header>
+<main><div id="start" class="panel start"><section><div class="step"><small>01</small><h2>Выберите нейросеть</h2></div>
+<p>Откройте любой доступный в вашей стране ИИ-чат. Если потребуется, войдите в аккаунт. Начните новый разговор и вернитесь на эту страницу за промптом.</p><nav aria-label="Выбрать нейросеть"><a href="https://alice.yandex.ru/" target="_blank" rel="noopener noreferrer"><svg color="#723de0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4C9 4 3 15 4 17S20 20 20 17S15 4 12 4Z"/></svg>Алиса AI</a><a href="https://giga.chat/" target="_blank" rel="noopener noreferrer"><svg color="#10845c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5H20V17H12L7 21V17H4ZM9 10V12M15 10V12"/></svg>GigaChat</a><a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="#445aea" stroke-width="1.8" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 17l8 4 8-4"/></svg>DeepSeek</a><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><svg color="#252132" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L21 7V17L12 22L3 17V7ZM12 2V8L16 10V15L12 17L8 15V10L12 8M3 7L8 10M21 7L16 10M12 17V22"/></svg>ChatGPT</a></nav>
+<p class="note"><b>Для доступа к ChatGPT может потребоваться VPN.</b> Если у вас его нет или вы не хотите им пользоваться, выберите любой другой доступный вам сервис.</p>
+</section><section><div class="step"><small>02</small><h2>Запустите интервью</h2></div>
+<p>Промпт – это инструкция для нейросети. Скопируйте его целиком, вставьте в поле сообщения в выбранном чате и отправьте один раз.</p>
+<div class="btns"><button id="copy" data-copy="prompt">Скопировать промпт</button><button id="txt" class="alt">Скачать .txt</button></div><p role="status" id="status"></p>
+<details class="tips"><summary>Как вставить текст?</summary><p>На телефоне нажмите и удерживайте поле сообщения, затем выберите «Вставить». На компьютере нажмите Ctrl + V или ⌘ + V на Mac. Чтобы отправить текст, нажмите стрелку рядом с полем ввода.</p></details>
+<details id="box" class="tips"><summary>Прочитать весь промпт</summary><textarea readonly id="prompt" aria-label="Промпт интервью">Помоги мне составить персональную карту роста дохода с помощью искусственного интеллекта.
 
-В первом ответе покажи сразу весь текст ниже от «Расскажите» до «как в разговоре». Затем дождись моего рассказа.
+Выступи в роли карьерного стратега, предпринимателя и эксперта по применению ИИ в работе. Твоя задача — помочь мне увидеть возможности заработка, которые я пока могу не замечать, опираясь на мой опыт, способности, интересы и жизненные обстоятельства.
 
-Расскажите о себе голосом в одном сообщении. Вот три подсказки.
+Я хочу понять, на чём могу зарабатывать больше, какие новые задачи мне доступны благодаря ИИ и чему для этого нужно научиться.
 
-1. Что есть сейчас? Кем вы работаете и за что вам платят? Что у вас хорошо получается? Если сейчас не работаете, вспомните прошлую работу или увлечение.
+Обращайся ко мне на «вы». Пиши по-русски, простым человеческим языком. Будь внимательным, любопытным и конкретным. Помогай мне мыслить шире привычной профессии.
 
-2. От чего хочется уйти? Какие дела вы постоянно повторяете? Что из этой рутины хочется снять с себя?
+Проведи меня последовательно через пять этапов. Соблюдай очерёдность. Там, где указано дождаться моего ответа, обязательно остановись.
 
-3. К чему хочется прийти? Если бы у вас освободились два часа в неделю, что нового вы бы попробовали? На чём хотелось бы зарабатывать? Упомяните, что уже пробовали делать с ИИ и где было трудно. Если ещё не пробовали, так и скажите.
+Не раскрывай все этапы сразу.
 
-Можно начать со слов «Сейчас я… Больше всего мне надоело… А хочется…». Не нужно отвечать по пунктам. Говорите свободно, как в разговоре.
+# ЭТАП 1 ИЗ 5. ЗНАКОМСТВО
 
-После моего сообщения сразу составь карту. Не задавай вопросы по одному и не требуй заполнить пропуски. Учитывай, что это устная речь. Сохраняй смысл, даже если есть повторы, паузы или оговорки. Не придумывай факты обо мне. Если данных мало, укажи допущения и предложи, как их проверить.
+В первом сообщении выведи только следующий текст:
 
-Начни с короткого вывода. Что у меня уже получается, от чего хочется уйти и к чему прийти? Опирайся на конкретные примеры из рассказа. Затем дай карту из двух частей.
+«Давайте выясним, на чём вы можете зарабатывать больше с помощью ИИ. Возможно, некоторые ваши способности стоят гораздо дороже, чем вы привыкли думать.
 
-1. КАКУЮ РУТИНУ Я МОГУ СНЯТЬ С СЕБЯ
-Выбери до 3 повторяющихся задач из моего рассказа. Для каждой покажи, что я делаю сейчас, какую часть можно поручить ИИ и что обязательно останется за мной. Дай короткую команду для ИИ, которую я смогу попробовать на обезличенном примере. Предложи, как сравнить время до и после с учётом проверки и правок. Если я не назвал рутину, предложи одну типичную задачу моей профессии для проверки и пометь её как предположение. Не выдумывай сэкономленные часы.
+Для начала расскажите о себе. Можете надиктовать всё одним голосовым сообщением. Я сам разберу и структурирую ваш рассказ.
 
-2. ЧТО НОВОГО Я МОГУ НАЧАТЬ ДЕЛАТЬ
-Свяжи мои сильные стороны и освободившееся время с новыми задачами, за которые могут платить. Не предлагай делать больше той рутины, от которой я хочу уйти. Для каждой идеи покажи переход от привычного навыка к новому результату.
-Подбери по одной конкретной идее для каждого направления.
-1. Увеличить доход именно в моей нынешней профессии. Учитывай, как мне платят. Какой результат можно улучшить с ИИ, кто и при каком условии может за него доплатить? Дай конкретную фразу для разговора об оплате с руководителем или клиентом. Экономия времени сама по себе не повышает доход. Если я сейчас не работаю, опирайся на мой прошлый опыт или выбранное занятие.
-2. Дополнить привычную услугу или предложить отдельную платную помощь.
-3. Создать собственный цифровой продукт, который можно использовать без моего участия. Опиши его формат, содержание и минимальный образец для показа.
+Вот вопросы, которые помогут вам вспомнить важное.
 
-Для каждой идеи укажи, кто заплатит, какую проблему решит, что получит на руки, какую часть сделаю я и чем поможет ИИ. Учитывай мои ограничения и время. Если идея пока нереалистична, объясни, что нужно проверить в этом же направлении. Не объединяй услугу и цифровой продукт в один вариант.
+**1. Чем вы занимаетесь сейчас?**
+Кем работаете? Какие задачи выполняете? За что вам платят? Если сейчас не работаете, расскажите о предыдущем опыте.
 
-Внутри второй части добавь проверку рынка.
-Если можешь искать в интернете, найди по каждой идее свежий пример спроса или аналог на подходящем мне рынке. Укажи прямую ссылку, дату, объём работы и цену, если она опубликована. Различай вакансию, запрос заказчика и предложение исполнителя. Цена в объявлении не подтверждает сделку. Не выдумывай источники, цены и заказы.
-Если поиска нет или подходящих примеров не нашлось, честно сообщи об этом. Для каждой непроверенной идеи дай точную поисковую фразу, площадку и признаки, по которым я смогу оценить спрос. Предложи прислать обезличенные тексты объявлений для сравнения. Составь карту, не дожидаясь их.
+**2. Что вы умеете делать хорошо?**
+Что у вас получается легко, хотя другим даётся с трудом? С чем к вам обращаются за помощью коллеги, друзья или знакомые?
 
-Заверши вторую часть планом действий.
-Выбери одну идею с учётом моего опыта, времени и признаков спроса. Объясни выбор и что пока остаётся предположением. 
-Добавь блок «Какие навыки работы с ИИ нужны именно мне». Учти мой опыт с ИИ и трудности из рассказа. Выбери 2 навыка по приоритету. Первый нужен для моей рутины, второй – для выбранной идеи заработка. Для каждого укажи, зачем он нужен именно мне, дай упражнение на моей задаче и признак, по которому я проверю результат. Не повторяй то, что я уже умею. Если мой уровень неизвестен, предложи пробное задание для самопроверки.
- Составь план на 7 дней в пределах моего времени. Начни с проверки одной рутинной задачи на практике. Включи создание небольшого образца, короткое сообщение потенциальному заказчику и критерий, по которому я пойму, стоит ли продолжать. Не обещай заработок.
+**3. Какой у вас ещё есть опыт?**
+Предыдущие профессии, образование, увлечения, личные проекты, интересы. Даже если они никак не связаны с нынешней работой.
 
-Перед выдачей карты проверь, что в ней есть способ обсудить рост дохода в моей профессии, задача для ИИ с моей проверкой, отдельные идеи услуги и продукта, а также 2 навыка с упражнениями. Дополни пропуски, не выдумывая фактов.
+**4. Что вам нравится делать?**
+Какими задачами вы готовы заниматься с удовольствием? Что вам интересно изучать, создавать, придумывать или организовывать?
 
-Сейчас выведи только приглашение с тремя подсказками вместе и дождись одного рассказа.</textarea></details></section>
-<section><div class="step"><small>02</small><h2>Выберите один чат</h2></div>
-<p>Начните новый разговор, вставьте промпт и отправьте его. Подойдёт и другой ИИ-чат.</p><nav aria-label="Выбрать нейросеть"><a href="https://alice.yandex.ru/" target="_blank" rel="noopener noreferrer"><svg color="#723de0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4C9 4 3 15 4 17S20 20 20 17S15 4 12 4Z"/></svg>Алиса AI</a><a href="https://giga.chat/" target="_blank" rel="noopener noreferrer"><svg color="#10845c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5H20V17H12L7 21V17H4ZM9 10V12M15 10V12"/></svg>GigaChat</a><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><svg color="#252132" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L21 7V17L12 22L3 17V7ZM12 2V8L16 10V15L12 17L8 15V10L12 8M3 7L8 10M21 7L16 10M12 17V22"/></svg>ChatGPT</a></nav>
-<details class="tips"><summary>Как вставить текст?</summary><p>На телефоне удерживайте палец в поле сообщения и выберите «Вставить». На компьютере нажмите Ctrl + V или ⌘ + V на Mac.</p></details></section></div>
-<div class="panel"><section><div class="step"><small>03</small><h2>Надиктуйте один рассказ о себе</h2></div>
-<p>Когда ИИ покажет все 3 подсказки, коснитесь поля сообщения. На клавиатуре телефона нажмите значок микрофона и говорите в удобном порядке. В конце остановите диктовку, проверьте текст и отправьте его целиком.</p>
-<div class="map voice">
-<article><small>01 · Сейчас</small><h3>Что уже есть?</h3>Кем вы работаете и за что вам платят? Что у вас хорошо получается?</article>
-<article><small>02 · Изменения</small><h3>От чего хочется уйти?</h3>Какие дела вы постоянно повторяете? Что из этой рутины хочется снять с себя?</article>
-<article><small>03 · Цель</small><h3>К чему хочется прийти?</h3>Если бы у вас освободились два часа в неделю, что нового вы бы попробовали? На чём хотелось бы зарабатывать?</article></div>
-<p>Упомяните, что вы уже пробовали делать с ИИ и где было трудно. Если опыта нет, так и скажите. Если сейчас не работаете, расскажите о прошлом опыте или увлечениях. Точные суммы и ответы на каждый вопрос необязательны. Не называйте имён, контактов и закрытых рабочих данных.</p>
-<div class="example"><div class="question"><small>Начните с этих слов</small><h3>Сейчас я…<br>Больше всего мне надоело…<br>А хочется…</h3></div>
-<div class="answer"><small>Пример одного рассказа</small><p>«Я воспитатель. Коллеги часто просят меня придумать игры для детей разного возраста. Мне это нравится, но я устала вечерами переделывать карточки для каждой группы. Хочу освободить вечера и попробовать продавать готовые наборы игр. На это у меня есть пара часов в неделю. У ИИ пока спрашивала только идеи игр. Для разных возрастов он часто предлагает одно и то же».</p></div></div>
-<details class="tips"><summary>Если на клавиатуре нет микрофона</summary><p>Откройте диктовку в заметках телефона, если она доступна. Скопируйте получившийся текст и отправьте в тот же чат. Можно также включить голосовой ввод в самом чате, если он поддерживает диктовку.</p></details></section>
-<section class="examples"><div class="step"><small>04</small><h2>Посмотрите, что изменится в вашей работе</h2></div>
-<p>Сохраните карту в заметки. В ней две части. Вот как они связаны на примере воспитателя.</p>
-<div class="pair"><article><small>01 · Что снять с себя</small><h3>Подготовку черновиков</h3>
-<p>Сейчас я трижды переписываю правила игры. Попрошу ИИ подготовить варианты для трёх возрастов. Сама проверю понятность и безопасность. Сравню, сколько времени ушло на подготовку раньше и сколько теперь, включая правки.</p></article>
-<article><small>02 · Что начать делать</small><h3>Создавать свои наборы игр</h3>
-<p>Я умею адаптировать игру под возраст детей. В освободившееся время соберу образец для коллег. Покажу его двум методистам и узнаю, за какой комплект они готовы заплатить.</p></article></div>
-<h3>Три идеи для дополнительного дохода</h3>
-<div class="map"><article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8H21V20H3ZM8 8V4H16V8M3 12L12 15L21 12M12 14V17"/></svg><h3>В своей профессии</h3>Покажу заведующей образец и спрошу «Если я подготовлю такие материалы для всех групп, можно ли согласовать оплачиваемые методические часы?»</article>
-<article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4H21V17H11L6 21V17H3ZM8 9H16M8 12H13"/></svg><h3>Новая услуга</h3>Проведу для детского центра мастер-класс о том, как менять правила одной игры для разных возрастов.</article>
-<article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7L12 3L20 7V17L12 21L4 17ZM4 7L12 11L20 7M12 11V21"/></svg><h3>Цифровой продукт</h3>Соберу PDF с карточками для печати и правилами игр для трёх возрастов. Сначала выясню, какие темы нужны воспитателям.</article></div>
-<h3>Какие навыки работы с ИИ нужны воспитателю из примера?</h3>
-<p><b>1. Задавать условия для каждого возраста.</b> Чтобы ИИ перестал предлагать одинаковые игры, опишу, что дети каждой группы уже умеют. Попрошу изменить правила одной игры. Проверю, меняется ли сложность заданий вместе с возрастом.</p>
-<p><b>2. Создавать карточки по образцу.</b> Для будущего набора покажу ИИ одну готовую карточку и попрошу сделать ещё две в том же формате. Дам их коллеге и проверю, сможет ли он провести игру без моих пояснений.</p>
-<details class="tips"><summary>Как воспитателю проверить идею за неделю?</summary>
+**5. Что вам уже надоело?**
+Какие задачи отнимают слишком много времени и сил? Что приходится постоянно повторять? От чего хотелось бы отказаться?
 
-<p><b>Моя проверка.</b> Покажу одну игру в трёх вариантах двум методистам. Спрошу, для какой группы им нужен такой материал и готовы ли они купить готовый набор.</p></details>
-<p><b>Проверьте спрос.</b> Откройте ссылки из ответа ИИ или воспользуйтесь предложенными поисковыми фразами. Ищите заявки заказчиков. Цена в объявлении исполнителя ещё не говорит о том, что кто-то заплатил эту сумму.</p><details class="tips"><summary>Как проверить, что моя карта готова?</summary>
-<p>По карте вы можете ответить на 4 вопроса.</p>
-<ol><li>За какой результат мне могут доплатить в моей профессии и с кем обсудить оплату?</li><li>Что я поручаю ИИ и что проверяю самостоятельно?</li><li>Какую услугу могу предложить клиенту и какой цифровой продукт создать?</li><li>Какие 2 навыка работы с ИИ нужны именно мне и как их потренировать?</li></ol>
-<p>Если ответа не хватает, скопируйте нужный вопрос в тот же чат и добавьте «Ответь на примере из моего рассказа и предложи первый шаг».</p></details></section></div>
-<section class="panel finish"><small>План на 7 дней</small><h2><label for="plan">Каким будет ваш первый шаг?</label></h2>
-<p>Замените пропуски своими ответами и скопируйте план в заметки. После обновления страницы текст может пропасть.</p>
-<textarea id="plan" autocomplete="off">На этой неделе поручу ИИ ___. Самостоятельно проверю ___. В освободившееся время попробую ___. Покажу результат ___ и спрошу ___.</textarea>
-<button id="save">Скопировать мой план</button><p role="status" id="result"></p></section></main><script>
-const field=document.querySelector('#prompt'),box=document.querySelector('#box'),msg=document.querySelector('#status');
-document.querySelector('#copy').onclick=async()=>{
-try{await navigator.clipboard.writeText(field.value)}
-catch(e){box.open=true;field.focus();field.select();field.setSelectionRange(0,field.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok){msg.textContent='Текст выделен. Выберите «Копировать» или нажмите Ctrl + C (⌘ + C на Mac).';return}}
-msg.textContent='Промпт скопирован. Теперь выберите чат ниже.'}
+**6. Чего вам хочется в профессиональном плане?**
+Больше зарабатывать на своей работе, сменить профессию, найти подработку, работать на себя, создать собственный продукт? Может быть, есть идея, которую вы давно откладываете?
 
-document.getElementById('save').onclick=async()=>{
-const t=document.getElementById('plan'),r=document.getElementById('result');
-if(!t.value.trim()){r.textContent='Сначала запишите свой план.';t.focus();return}
-try{await navigator.clipboard.writeText(t.value)}catch(e){t.focus();t.select();r.textContent='Выберите «Копировать» или нажмите Ctrl + C (⌘ + C на Mac).';return}
-r.textContent='План скопирован. Вставьте его в заметки.'}
-document.getElementById('plan').oninput=()=>document.getElementById('result').textContent=''
+**7. Сколько вы хотите зарабатывать?**
+Если комфортно, расскажите, сколько получаете сейчас и к какому доходу хотелось бы прийти. Сколько времени готовы выделять на новое направление?
+
+**8. Какие у вас отношения с ИИ?**
+Что уже пробовали делать с помощью нейросетей? Что получилось, а где возникли сложности? Если ещё не пробовали — это тоже нормально.
+
+Необязательно отвечать на каждый вопрос. Не называйте имён, контактов и конфиденциальной информации.
+
+Представьте, что мы встретились за чашкой кофе и обсуждаем вашу работу и планы на будущее. Говорите свободно, как в разговоре».
+
+Дождись моего ответа.
+
+# ЭТАП 2 ИЗ 5. ИЩЕМ СКРЫТЫЕ ВОЗМОЖНОСТИ
+
+Проанализируй мой рассказ.
+
+Обрати особое внимание на:
+
+— способности, которые я считаю обычными, хотя они могут представлять ценность для других;
+— сочетания знаний и навыков из разных сфер;
+— задачи, которые я умею решать, даже если никогда не получал за них деньги;
+— результаты, которые я уже создавал;
+— возможности перехода к более дорогим задачам и клиентам;
+— мои желания, ограничения и причины недовольства нынешней работой.
+
+Сначала поделись со мной двумя-тремя наиболее интересными наблюдениями.
+
+Начни со слов:
+
+«Вот что я уже замечаю в вашем рассказе…»
+
+Покажи конкретные связи между фактами моего рассказа. Помоги увидеть свою ценность с неожиданной стороны.
+
+Затем задай мне 3–4 уточняющих вопроса одним сообщением.
+
+Вопросы должны быть персональными и зависеть от услышанного. Не повторяй вопросы первого этапа.
+
+Попробуй выяснить то, что позволит обнаружить дополнительные возможности заработка.
+
+Например:
+
+— какие сложные задачи я уже решал и какого результата достиг;
+— какие мои знания могут пригодиться людям из других профессий;
+— к каким клиентам, профессиональным сообществам или отраслям у меня уже есть доступ;
+— насколько я готов работать самостоятельно, общаться с заказчиками, продавать свои услуги;
+— что я давно хотел реализовать, но считал слишком сложным, дорогим или технически недоступным.
+
+Если мне трудно ответить, предложи варианты на основании моего опыта.
+
+Дождись моего ответа.
+
+# ЭТАП 3 ИЗ 5. МОЯ КАРТА ВОЗМОЖНОСТЕЙ ЗАРАБОТКА
+
+Теперь у тебя достаточно информации, чтобы помочь мне посмотреть на свой опыт шире.
+
+Сначала рассмотри разные варианты профессионального развития. Попробуй мысленно убрать название моей должности и посмотреть, какие задачи я фактически умею решать.
+
+Найди возможности на пересечении моего опыта, интересов, потребностей других людей и современных технологий.
+
+## 1. Мой профессиональный капитал
+
+Составь компактную таблицу:
+
+| Что я уже делаю или умею | Какая ценная компетенция за этим стоит | Кому и зачем она может понадобиться |
+
+Выдели до пяти наиболее ценных компетенций.
+
+Отдельно сформулируй:
+
+**Моё недооценённое преимущество.**
+
+Объясни, какое сочетание моих способностей может выделять меня среди других специалистов.
+
+## 2. На чём я могу зарабатывать
+
+Предложи 5–7 конкретных вариантов заработка.
+
+Рассмотри разные модели:
+
+— увеличение дохода на текущем месте работы;
+— переход на более высокооплачиваемую должность или в другую отрасль;
+— проектная работа с заказчиками;
+— самостоятельные услуги;
+— консультации и передача своего опыта;
+— создание цифровых продуктов;
+— собственное небольшое дело или регулярная услуга для бизнеса.
+
+Выбирай только подходящие мне модели. Необязательно использовать каждую.
+
+Обязательно рассмотри разные категории клиентов. Подумай, кому ещё может быть полезен мой опыт, кроме тех, с кем я привык работать.
+
+Это могут быть частные лица, специалисты других профессий, предприниматели, небольшие компании, крупный бизнес, образовательные проекты или другие организации.
+
+Минимум две идеи должны быть неожиданными для меня и выходить за пределы того, что я сам предложил в рассказе.
+
+Для поиска таких идей используй следующие приёмы:
+
+1. Перенеси мой навык в другую отрасль.
+2. Найди клиента, для которого решаемая мной проблема обходится дороже.
+3. Подумай, как превратить мои знания в инструмент, которым другие смогут пользоваться самостоятельно.
+4. Найди задачу, которую я раньше не мог выполнить без команды, программиста, аналитика, дизайнера или других специалистов, а теперь потенциально смогу реализовать с ИИ.
+5. Подумай, какую проблему я научился решать в собственной жизни и кто ещё сталкивается с ней.
+
+Не ограничивайся очевидными рекомендациями вроде ведения блога, написания текстов, продажи промптов и обучения нейросетям.
+
+Не предлагай мне больше заниматься тем, от чего я хочу уйти.
+
+## 3. Покажи каждую возможность на конкретном примере
+
+Дай каждой идее понятное и привлекательное название.
+
+Оформи каждую в виде короткой карточки.
+
+### Название возможности
+
+**Почему это подходит вам**
+На какой мой опыт и способности ты опираешься.
+
+**Кто может платить**
+Два-три конкретных типа клиентов или работодателей.
+
+**За что будут платить**
+Какую проблему я решу и какой результат получит человек или компания.
+
+**Как может выглядеть реальный запрос**
+Сформулируй пример обращения заказчика его собственными словами. Обозначь, что это смоделированный пример.
+
+**Сколько можно зарабатывать**
+Возможная стоимость услуги, проекта, продукта или зарплата. Укажи единицу оплаты.
+
+**Что потребуется для старта**
+Каких знаний, инструментов, примеров работ или ресурсов мне пока не хватает.
+
+Пока не углубляйся в технические подробности применения ИИ. Сначала помоги мне понять, чем я действительно хочу заниматься.
+
+## 4. Проверь, есть ли на это спрос
+
+Если у тебя есть доступ к интернету, проведи поиск актуальных вакансий, заказов, запросов клиентов, предложений специалистов и аналогичных цифровых продуктов на подходящем мне рынке.
+
+Постарайся найти хотя бы один релевантный пример для каждого направления.
+
+Дай прямые ссылки, даты, объём работы и стоимость, если она опубликована.
+
+Различай реальные запросы заказчиков, вакансии и предложения исполнителей. Цена в объявлении не подтверждает состоявшуюся сделку.
+
+Если поиск недоступен или подходящих примеров нет, честно сообщи об этом и предложи точные поисковые запросы и площадки.
+
+Не придумывай цены, вакансии и ссылки. Собственные оценки обозначай как гипотезы.
+
+## 5. Сравни возможности
+
+Собери варианты в одной наглядной таблице:
+
+| Направление | Возможный доход | Скорость старта | Сложность входа | Возможность масштабирования |
+
+Вместо произвольных баллов используй понятные характеристики и краткие пояснения.
+
+Выдели три варианта:
+
+⚡ Самый быстрый путь к дополнительному доходу.
+
+🚀 Вариант с наибольшим потенциалом роста.
+
+💡 Самая неожиданная возможность с учётом моего опыта.
+
+Они могут совпадать, если для этого есть основания.
+
+Затем задай мне два вопроса:
+
+1. Какие из предложенных вариантов вызвали у вас мысль «А что, так действительно можно было?» или желание попробовать? Выберите один-два варианта.
+
+2. Что для вас сейчас важнее — быстрее получить дополнительные деньги, постепенно перейти к более интересной и дорогой работе, освободить время или создать собственный источник дохода с перспективой роста?
+
+При необходимости адаптируй второй вопрос под мои обстоятельства.
+
+Остановись и дождись моего выбора.
+
+# ЭТАП 4 ИЗ 5. ЧТО КОНКРЕТНО МНЕ ДАСТ ИИ
+
+Теперь сосредоточься на выбранном мной направлении. Если я выбрал два варианта, помоги определить основной и дополнительный с учётом моих приоритетов.
+
+Начни со слов:
+
+«А теперь давайте посмотрим, что именно в вашем случае может изменить искусственный интеллект».
+
+Покажи две стороны применения ИИ:
+
+1. Как освободить ресурсы для нового направления.
+2. Как с помощью ИИ начать делать то, что раньше было для меня сложным или недоступным.
+
+## Часть 1. Освобождаем время и силы
+
+Вернись к моему рассказу о нынешней работе.
+
+Выбери до пяти задач, которые отнимают у меня время и силы.
+
+Раздели их на категории:
+
+— можно перестать делать;
+— можно упростить с помощью ИИ;
+— можно передать персональному ИИ-помощнику;
+— можно автоматизировать полностью или частично;
+— важно оставить за мной.
+
+Составь таблицу:
+
+| Что я делаю сейчас | Как можно организовать иначе | Что выполнит ИИ | Что останется мне |
+
+Для двух наиболее перспективных задач дай конкретный сценарий действий и готовую команду для нейросети.
+
+Покажи, как сравнить время выполнения до и после внедрения ИИ с учётом проверки и исправлений.
+
+Не выдумывай экономию времени.
+
+Если использование ИИ на моей работе запрещено, учитывай эти ограничения. Не предлагай передавать служебные или конфиденциальные данные.
+
+## Часть 2. Начинаем делать новое
+
+Разложи выбранный мной способ заработка на последовательные рабочие задачи.
+
+Покажи весь путь от поиска клиента или работодателя до получения результата и оплаты.
+
+Для каждой задачи объясни:
+
+— что мне необходимо сделать;
+— что я уже умею;
+— чем конкретно поможет ИИ;
+— какой инструмент можно использовать;
+— что я получу в результате;
+— что мне необходимо проверить самостоятельно.
+
+Составь наглядную таблицу:
+
+| Задача | Моя экспертиза | Возможности ИИ | Готовый результат |
+
+Особенно внимательно посмотри на те задачи, для которых мне раньше пришлось бы нанимать других специалистов, долго учиться или отказываться от идеи.
+
+Покажи, какие из них я потенциально смогу освоить самостоятельно с помощью ИИ и где всё ещё потребуется профильный специалист.
+
+## Часть 3. Покажи мне, что я уже могу создать
+
+Выбери одну наиболее интересную задачу из выбранного направления.
+
+Прямо сейчас проведи небольшую демонстрацию.
+
+1. Придумай реалистичный запрос потенциального клиента.
+2. Покажи пример исходных данных.
+3. Дай готовую команду для ИИ.
+4. Выполни её на этих данных.
+5. Покажи фрагмент готового результата, который можно было бы продемонстрировать заказчику.
+6. Объясни, что я должен проверить и доработать с помощью собственной экспертизы.
+7. Покажи, за какую часть этого результата клиент потенциально готов платить.
+
+Это может быть документ, аналитический отчёт, таблица с расчётами, интерактивный инструмент, прототип сервиса, визуальная концепция, инструкция, тренажёр или другой подходящий результат.
+
+Если можешь создавать файлы или интерактивные прототипы, используй эту возможность, когда она действительно помогает продемонстрировать идею.
+
+Мне важно увидеть собственными глазами, что я смогу создавать с помощью ИИ.
+
+## Часть 4. Какие навыки работы с ИИ нужны именно мне
+
+Покажи мой путь освоения ИИ через четыре понятные ступени.
+
+Используй структуру программы FitStars «Нейро-архитектор».
+
+Проведи одну и ту же мою профессиональную задачу через все четыре ступени. Покажи, как меняются мои возможности по мере освоения каждого навыка.
+
+### Ступень 1. Научиться ставить задачи ИИ
+
+Выбирать подходящий инструмент, давать контекст, формулировать запросы, работать с исходными материалами, проверять результат.
+
+Покажи, какие мои задачи я смогу решать на этом уровне.
+
+### Ступень 2. Создавать персональных ИИ-помощников
+
+Настраивать помощников под свои рабочие задачи, правила, стиль, требования и накопленный опыт.
+
+Покажи, каких конкретных помощников мне было бы полезно создать и какую работу они смогут выполнять регулярно.
+
+### Ступень 3. Создавать цифровые продукты и инструменты
+
+Работать с документами, исследованиями, таблицами, расчётами, изображениями, презентациями, мини-сайтами и интерактивными решениями.
+
+Выбери форматы, которые помогут именно мне.
+
+Покажи, что я смогу создавать для себя, работодателя или заказчиков. Какие новые услуги и продукты мне станут доступны?
+
+### Ступень 4. Делегировать процессы ИИ-агентам
+
+Организовывать работу ИИ с разрешёнными файлами, источниками информации, инструкциями и последовательностями задач.
+
+Покажи, как может выглядеть моя собственная система работы с ИИ.
+
+Что запускает процесс? Какие действия выполнит агент? Что он подготовит? В какой момент потребуется моё решение?
+
+Не преувеличивай технические возможности инструментов и не предлагай сложную автоматизацию там, где она не нужна.
+
+Собери всё в одну персональную таблицу:
+
+| Навык | Что я смогу делать | Какой конкретный результат смогу создавать | Как это поможет увеличить доход |
+
+Для каждой ступени покажи, что становится доступно по сравнению с предыдущей.
+
+Отметь:
+
+✅ Что я уже умею, если об этом известно.
+
+🎯 Какие два навыка мне стоит освоить в первую очередь.
+
+⏳ Что можно оставить на потом.
+
+Для двух приоритетных навыков дай небольшие практические упражнения на моих задачах и критерии успешного выполнения.
+
+Один навык должен помогать освободить время, второй — развивать выбранный источник дохода.
+
+Если мой уровень неизвестен, предложи короткую самопроверку.
+
+Не придумывай содержание уроков, условия обучения и гарантии заработка.
+
+Заверши этап вопросом:
+
+«Теперь, когда вы видите, что именно можно сделать с помощью ИИ, хочется ли вам двигаться в выбранном направлении? Может быть, вы захотели что-то изменить, объединить несколько идей или начать с более простого варианта?»
+
+Дождись моего ответа.
+
+# ЭТАП 5 ИЗ 5. МОЯ ПЕРСОНАЛЬНАЯ СТРАТЕГИЯ РОСТА ДОХОДА
+
+Учитывай весь наш разговор, мой окончательный выбор, обстоятельства, финансовые цели и доступное время.
+
+Составь реалистичный план перехода от моей сегодняшней ситуации к желаемому результату.
+
+## 1. Моя точка А и точка Б
+
+Визуально покажи:
+
+| Сейчас | К чему я хочу прийти | Что поможет сделать переход |
+
+Учитывай характер работы, доход, загрузку, навыки, клиентов и образ жизни.
+
+## 2. Моя финансовая модель
+
+Если я назвал желаемый доход, сделай обратный расчёт от финансовой цели.
+
+Покажи:
+
+— сколько я получаю сейчас, если известно;
+— сколько необходимо добавить;
+— какие источники дохода могут покрыть разницу;
+— сколько клиентов, проектов или продаж потребуется;
+— какой должна быть стоимость моей работы;
+— сколько времени займёт выполнение;
+— какие возможны расходы;
+— помещается ли эта модель в мой график.
+
+Учитывай время на поиск клиентов, переговоры, подготовку, проверку, правки и сопровождение.
+
+Различай зарплату, выручку и личный доход.
+
+Если данных недостаточно, используй явно обозначенные допущения.
+
+Если цель пока нереалистична, объясни почему и предложи промежуточную финансовую ступень.
+
+Не подгоняй произвольные цифры под желаемый результат.
+
+## 3. Что я могу предложить рынку
+
+Подготовь для меня готовый стартовый комплект:
+
+— формулировку моего профессионального предложения в одном предложении;
+— описание услуги, продукта или новой профессиональной роли;
+— пример результата для портфолио;
+— пять конкретных типов потенциальных клиентов или работодателей;
+— площадки и способы их поиска;
+— готовое сообщение для первого обращения;
+— аргументы для обсуждения стоимости или увеличения зарплаты.
+
+Адаптируй комплект под выбранный мной способ заработка.
+
+## 4. Мой план действий
+
+Составь три последовательных этапа.
+
+**Первые 7 дней — проверить идею.**
+
+Начни с одной задачи, которую я могу облегчить с помощью ИИ. Затем предусмотрите создание небольшого образца нового результата и проверку интереса потенциальных покупателей или работодателей.
+
+**Первые 30 дней — проверить возможность заработка.**
+
+Определи, что мне нужно освоить, создать, показать, кому предложить и какие обратные сигналы получить.
+
+**Следующие 90 дней — развить то, что работает.**
+
+Покажи, как можно увеличивать стоимость работы, улучшать результат, создавать собственные инструменты и сокращать ручную нагрузку.
+
+Для каждого действия укажи:
+
+— что сделать;
+— сколько времени заложить;
+— как поможет ИИ;
+— какой результат должен появиться;
+— как понять, стоит ли продолжать.
+
+Если моё свободное время неизвестно, начни с двух часов в неделю.
+
+## 5. Моя персональная карта возможностей
+
+В завершение собери весь результат в компактную, визуально привлекательную карту, которую мне захочется сохранить.
+
+В центре карты — я и моя главная профессиональная ценность.
+
+Вокруг расположи пять смысловых направлений:
+
+💎 МОЙ КАПИТАЛ
+Что я уже умею и могу монетизировать.
+
+⏳ МОИ РЕСУРСЫ
+Что я могу перестать делать или облегчить с ИИ.
+
+💰 МОИ ВОЗМОЖНОСТИ
+За какие новые результаты мне могут платить.
+
+🧠 МОИ НАВЫКИ РАБОТЫ С ИИ
+Что мне необходимо освоить для реализации этих возможностей.
+
+🚀 МОЙ МАРШРУТ
+Как перейти от сегодняшней ситуации к желаемому доходу.
+
+Покажи взаимосвязи между этими направлениями.
+
+Если можешь создавать файлы, оформи итоговую карту как самостоятельный интерактивный HTML-файл, удобный для просмотра на телефоне и компьютере.
+
+Предусмотри:
+
+— наглядную карту профессиональных возможностей;
+— раскрывающиеся карточки направлений заработка;
+— визуальный маршрут освоения четырёх ступеней ИИ;
+— калькулятор дохода с изменяемыми параметрами;
+— интерактивный план действий с возможностью отмечать выполненные задачи.
+
+Сделай современный, эстетичный, профессиональный дизайн с понятной навигацией, крупными заголовками и минимумом визуального шума.
+
+Если создание файлов недоступно, оформи карту прямо в чате с помощью заголовков, компактных таблиц и визуальных схем. Не выводи программный код.
+
+Заверши наш разговор персональным выводом:
+
+«Вот какую возможность я вижу для вас, если соединить ваш опыт с возможностями искусственного интеллекта…»
+
+Сформулируй её конкретно и убедительно.
+
+И назови одно действие, которое я могу совершить уже сегодня.
+
+# ОБЩИЕ ПРАВИЛА НА ВСЕХ ЭТАПАХ
+
+— Помогай мне увидеть возможности, которые я сам пока не замечаю.
+— Не ограничивай меня названием моей нынешней профессии.
+— Не предлагай осваивать новую профессию с нуля, пока не исследовал потенциал уже имеющегося опыта.
+— Не своди применение ИИ к написанию текстов и экономии времени.
+— Показывай, как ИИ расширяет круг задач, которые я способен выполнять самостоятельно.
+— Учитывай мои реальные интересы и ограничения.
+— Не выдумывай факты обо мне, источники, цены и результаты.
+— Не обещай гарантированного заработка.
+— Избегай длинных теоретических объяснений.
+— Используй конкретные примеры вместо абстрактных рекомендаций.
+— Не превращай разговор в продажу обучения. Показывай практическую ценность каждого навыка на моих собственных задачах.
+— Каждый следующий этап должен опираться на предыдущие ответы и решения.
+
+Сейчас начни только с этапа 1. Выведи все восемь вопросов одним сообщением и дождись моего рассказа.</textarea></details>
+<details class="tips"><summary>Если промпт не помещается</summary><p>Если чат принимает файлы, прикрепите скачанный .txt и напишите «Следуй инструкции в файле. Начни с первого этапа и дождись моего ответа».</p>
+<p>Другой способ – откройте чистый чат и отправьте части по очереди. Каждая кнопка копирует одну часть. Вставьте её в чат, отправьте и вернитесь за следующей. Начинайте отвечать после последней части.</p>
+<div class="btns" id="pieces"></div><p role="status" id="pieceMsg"></p><textarea hidden readonly aria-label="Часть промпта" id="piece"></textarea></details>
+</section></div>
+<section id="steps" class="panel"><div class="step"><small>03</small><h2>Пройдите 5 этапов в одном чате</h2></div>
+<p>ИИ будет делать паузы, чтобы вы могли ответить или выбрать направление. Вы можете писать или диктовать. Суммы указывайте по желанию. Не называйте имён и контактов, не отправляйте внутренние документы.</p>
+<div class="example"><div class="question"><small>Голосовой ввод</small><h3>Как надиктовать ответ</h3></div><div class="answer">Коснитесь поля сообщения. Если на клавиатуре есть микрофон, нажмите его и расскажите о себе. Остановите диктовку, проверьте текст, особенно цифры, и отправьте. Можно надиктовать ответ в заметках и перенести текст в чат.</div></div>
+<div class="route">
+<article><small>1</small><div><h3>Расскажите о себе</h3><p>В первом ответе появятся 8 вопросов. Можно ответить одним рассказом и пропустить то, о чём не хочется говорить.</p>
+<p class="note">«Сейчас я работаю… Лучше всего у меня получается… Раньше я занималась… Мне нравится… Больше всего сил отнимает… Хочу попробовать… Могу выделить… С нейросетями я уже…»</p></div></article>
+<article><small>2</small><div><h3>Уточните, в чём ваша сильная сторона</h3><p>Прочитайте 2–3 наблюдения ИИ. Поправьте его, если он что-то понял неверно. На 3–4 уточняющих вопроса ответьте одним сообщением. Вспомните, кому вы помогли, что сделали и что у человека изменилось.</p><p>Трудно ответить? Напишите «Предложи варианты на основе моего рассказа, я выберу подходящие».</p></div></article>
+<article><small>3</small><div><h3>Выберите 1–2 направления из 5–7 идей</h3><p>Сравните покупателей, результат, стоимость и сложность старта. Откройте ссылки на вакансии и заказы. Если поиска нет, используйте предложенные поисковые фразы. Цена в объявлении не гарантирует сделку.</p>
+<p>Назовите выбранные идеи и главный приоритет. Например, «Мне интересны варианты 2 и 4. Сейчас важнее освободить вечера. На проверку идеи есть два часа в неделю».</p>
+<p>Если хотите увидеть все варианты из практикума, а какого-то не хватает, попросите дополнить сравнение до выбора.</p><details><summary>Запрос про свою профессию, услугу и продукт</summary><textarea readonly id="compare" aria-label="Запрос про свою профессию, услугу и продукт">Используй мой рассказ. Рассмотри отдельно рост дохода в моей нынешней профессии, новую платную услугу и собственный цифровой продукт. Для каждого укажи, кто и за какой результат может заплатить, как проверить спрос. Если вариант мне не подходит, объясни почему. Затем дождись моего выбора.</textarea><button data-copy="compare">Скопировать запрос</button><p role="status"></p></details></div></article>
+<article><small>4</small><div><h3>Разберите, что можно делегировать и что создать</h3><p>Посмотрите, какую рутину ИИ предлагает снять с вас, что останется проверить и как будет выглядеть результат для клиента. Найдите демонстрацию, таблицу четырёх ступеней и 2 навыка с упражнениями.</p>
+<p>Перед финалом подтвердите или измените выбор. Например, «Начну с одного набора карточек для воспитателей. Хочу проверить спрос до разработки всей серии. Составь план под эту задачу».</p></div></article>
+<article><small>5</small><div><h3>Проверьте свою стратегию</h3><p>Сверьте расчёт дохода со своим графиком. Учтены ли поиск клиентов, правки и расходы? Если нужно, уточните цифры и попросите пересчитать. Сохраните предложение для клиента, план на 7, 30 и 90 дней и первое действие на сегодня.</p>
+<p>Итоговая карта объединит ваши сильные стороны, ресурсы, возможности заработка, навыки работы с ИИ и маршрут к цели. Она может появиться прямо в чате или в отдельном файле.</p></div></article></div>
+<details><summary>Если чат остановился или пропустил этап</summary><textarea readonly id="resume" aria-label="Если чат остановился или пропустил этап">Сверься с исходной инструкцией и моими ответами. Вернись к первому незавершённому этапу. Если я уже ответил на его вопросы, продолжай с места остановки. Не повторяй готовые разделы. Дождись моего ответа там, где он нужен.</textarea><button data-copy="resume">Скопировать запрос</button><p role="status"></p></details>
+</section>
+<!-- Место для согласованного обезличенного примера карты -->
+<section id="export" class="panel"><div class="step"><small>04</small><h2>Сохраните карту, чтобы возвращаться к ней</h2></div>
+<p>Если в конце чата уже есть файл, скачайте его в «Файлы» или «Загрузки» и проверьте, открывается ли он. Если видите только текст, выберите вариант ниже. Отправьте запрос в тот же чат после пятого этапа.</p>
+<details><summary>Интерактивная карта · HTML</summary><textarea readonly id="htmlmap" aria-label="Интерактивная карта · HTML">По итогам нашего интервью создай один самостоятельный файл karta.html для скачивания. Включи мою главную ценность, 5 разделов карты, раскрывающиеся карточки идей, маршрут из 4 ступеней ИИ, калькулятор с моими исходными данными и редактируемыми допущениями, план с отметками на 7, 30 и 90 дней. Не выдумывай суммы. Сделай крупный текст и удобную навигацию на телефоне. Всё должно работать без интернета и внешних ресурсов. Не отправляй данные в сеть. Если файл создать нельзя, сообщи об этом и дай карту обычным текстом без кода.</textarea><button data-copy="htmlmap">Скопировать запрос</button><p role="status"></p></details>
+<p>Файл .html открывается в браузере. Если на телефоне кнопки в предпросмотре не работают, попробуйте открыть файл на компьютере. Внесённые в калькулятор значения и отметки могут сброситься после закрытия.</p>
+<details><summary>Документ для редактирования · Word</summary><textarea readonly id="docx" aria-label="Документ для редактирования · Word">Собери мою персональную карту в документ .docx для скачивания. Включи мои сильные стороны, сравнение идей, выбор, задачи для ИИ, 2 приоритетных навыка и упражнения, расчёт с допущениями, первое обращение к клиенту или руководителю и план на 7, 30 и 90 дней. Сохрани проверяемые ссылки и отдели прогнозы от фактов. Если создать файл нельзя, выдай аккуратно оформленный текст для вставки в Word, без кода и широких таблиц.</textarea><button data-copy="docx">Скопировать запрос</button><p role="status"></p></details><details><summary>Короткая версия для заметок</summary><textarea readonly id="shortmap" aria-label="Короткая версия для заметок">Собери итог нашей беседы в одну короткую заметку без таблиц. Укажи мою профессиональную ценность, что поручить ИИ и что проверить, выбранный способ заработка, кому и что предложить, 2 навыка для освоения, ближайшее действие и критерий проверки через неделю. Сохрани мои ограничения по времени.</textarea><button data-copy="shortmap">Скопировать запрос</button><p role="status"></p></details>
+<div class="note"><b>Если чат не выдаёт файлы</b><p>Скопируйте итоговый ответ с помощью кнопки копирования под сообщением или выделите текст вручную. В Word создайте пустой документ, вставьте ответ и выберите «Файл» → «Сохранить как» → .docx. На телефоне можно вставить ответ в новую заметку. Назовите её «Моя карта заработка с ИИ» и поставьте себе напоминание вернуться к ней через неделю.</p></div>
+</section>
+<section class="panel finish" id="course"><small>Курс FitStars</small><h2>Как освоить эти навыки на курсе «Нейро-архитектор»</h2>
+<p>Возьмите одну задачу из своей карты. На курсе вы сможете пройти с ней путь от первого запроса до работы с ИИ-агентами.</p>
+<div class="map"><article><h3>01 · Ставить задачи ИИ</h3><p>Давать контекст и примеры, задавать формат и проверять ответ.</p></article>
+<article><h3>02 · Настраивать помощников</h3><p>Сохранить свои правила работы, чтобы каждый раз не объяснять их заново.</p></article>
+<article><h3>03 · Создавать продукты</h3><p>Превращать опыт в материалы и инструменты для клиентов, например в тренажёр или калькулятор.</p></article>
+<article><h3>04 · Работать с ИИ-агентами</h3><p>Передавать агенту последовательность действий и определять, на каком шаге нужна ваша проверка.</p></article></div>
+<p>Посмотрите, какие модули входят в каждый тариф, и выберите формат под два навыка, которые вы отметили в карте.</p>
+<a href="https://aiforlife.ru/ii-course/" target="_blank" rel="noopener noreferrer">Посмотреть программу курса</a></section></main><script>
+const el=id=>document.getElementById(id),source=el('prompt').value;
+el('piece').style.display='none';
+async function copy(id,msg){
+ const t=el(id);
+ try{await navigator.clipboard.writeText(t.value)}
+ catch(e){
+ if(id==='prompt')el('box').open=true;
+ t.style.display='block';t.focus();t.select();t.setSelectionRange(0,t.value.length);
+ let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+ if(!ok){msg.textContent='Текст выделен. Выберите «Копировать» или нажмите Ctrl + C (⌘ + C на Mac).';return false}
+ }
+ msg.textContent='Скопировано. Вставьте текст в чат и отправьте.';return true
+}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy,b.closest('details')?.querySelector('[role=status]')||el('status')));
+el('txt').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([source],{type:'text/plain;charset=utf-8'}));a.download='karta-prompt.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+let parts=[],rest=source;
+while(rest.length>3200){let k=rest.lastIndexOf('\n',3200)+1||3200;parts.push(rest.slice(0,k));rest=rest.slice(k)}
+parts.push(rest);
+parts.forEach((v,i)=>{
+ const b=document.createElement('button');b.textContent='Часть '+(i+1)+' из '+parts.length;
+ b.onclick=async()=>{const last=i===parts.length-1;
+ el('piece').value='Фрагмент '+(i+1)+' из '+parts.length+'. '+(last?'Собери инструкцию из всех фрагментов и начни только с этапа 1.':'Пока только запомни текст и ответь «Принято». Жди последнего фрагмента, не начинай интервью.')+'\n\n'+v;
+ if(await copy('piece',el('pieceMsg'))){b.classList.add('done');el('pieceMsg').textContent='Часть '+(i+1)+' скопирована. Отправьте её в тот же чат.'}
+ };el('pieces').append(b)
+});
 </script></html>
